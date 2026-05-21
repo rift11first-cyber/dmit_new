@@ -23,7 +23,7 @@ export const EmptyPage = ({ setOpenModal }: EmptyPageProps) => {
           <div className="relative z-20 flex w-full flex-col items-center justify-center gap-2">
             <LangflowLogo className="h-7 w-8" />
             <h3
-              className="pt-5 font-chivo text-2xl font-semibold text-foreground"
+              className="pt-5 font-display text-2xl font-semibold text-foreground"
               data-testid="mainpage_title"
             >
               {folders?.length > 1 ? "Empty project" : "Start building"}

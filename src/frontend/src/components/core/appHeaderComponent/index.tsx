@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import AlertDropdown from "@/alerts/alertDropDown";
-import LangflowLogo from "@/assets/LangflowLogo.svg?react";
 import ForwardedIconComponent from "@/components/common/genericIconComponent";
 import ModelProviderCount from "@/components/common/modelProviderCountComponent";
 import ShadTooltip from "@/components/common/shadTooltipComponent";
@@ -30,12 +30,10 @@ export default function AppHeader(): JSX.Element {
       const isNotificationButton = notificationRef.current?.contains(target);
       const isNotificationContent =
         notificationContentRef.current?.contains(target);
-
       if (!isNotificationButton && !isNotificationContent) {
         setActiveState(null);
       }
     }
-
     document.addEventListener("mousedown", handleClickOutside);
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
@@ -43,93 +41,111 @@ export default function AppHeader(): JSX.Element {
   }, []);
 
   const getNotificationBadge = () => {
-    const baseClasses = "absolute h-1 w-1 rounded-full bg-destructive";
+    const baseClasses = "absolute h-1.5 w-1.5 rounded-full";
     return notificationCenter
-      ? `${baseClasses} right-[0.3rem] top-[5px]`
+      ? `${baseClasses} right-[0.25rem] top-[4px]`
       : "hidden";
   };
 
   return (
     <div
-      className={`z-10 flex h-[48px] w-full items-center justify-between border-b pr-5 pl-2.5 dark:bg-background`}
-      data-testid="app-header"
+      className="z-10 flex w-full items-center justify-center"
+      style={{ padding: "10px 20px 0" }}
     >
-      {/* Left Section */}
       <div
-        className={`z-30 flex shrink-0 items-center gap-2`}
-        data-testid="header_left_section_wrapper"
+        className="glass-dense flex h-[52px] w-full items-center justify-between pl-5 pr-5"
+        data-testid="app-header"
+        style={{
+          borderRadius: "16px",
+          maxWidth: "1600px",
+        }}
       >
-        <Button
-          unstyled
-          onClick={() => navigate("/")}
-          className="mr-1 flex h-8 w-8 items-center"
-          data-testid="icon-ChevronLeft"
-        >
-          <LangflowLogo className="h-5 w-5" />
-        </Button>
-        <CustomOrgSelector />
-      </div>
-
-      {/* Middle Section */}
-      <div className="absolute left-1/2 -translate-x-1/2">
-        <FlowMenu />
-      </div>
-
-      {/* Right Section */}
-      <div
-        className={`relative left-3 z-30 flex shrink-0 items-center gap-3`}
-        data-testid="header_right_section_wrapper"
-      >
-        {false && <ModelProviderCount />}
-        <div className="hidden pr-2 whitespace-nowrap lg:inline-flex lg:items-center">
-          <CustomLangflowCounts />
-        </div>
-        <AlertDropdown
-          notificationRef={notificationContentRef}
-          onClose={() => setActiveState(null)}
-        >
-          <ShadTooltip
-            content={t("header.notifications")}
-            side="bottom"
-            styleClasses="z-10"
+        {/* Left — DMIT wordmark + org selector */}
+        <div className="z-30 flex shrink-0 items-center gap-2" data-testid="header_left_section_wrapper">
+          <Button
+            unstyled
+            onClick={() => navigate("/")}
+            className="mr-2 flex items-center"
+            data-testid="icon-ChevronLeft"
           >
-            <AlertDropdown onClose={() => setActiveState(null)}>
-              <Button
-                ref={notificationRef}
-                unstyled
-                onClick={() =>
-                  setActiveState((prev) =>
-                    prev === "notifications" ? null : "notifications",
-                  )
-                }
-                data-testid="notification_button"
+            <div className="flex items-center gap-3 rounded-2xl bg-white/50 px-4 py-2 shadow-sm backdrop-blur-md border border-white/20 transition-all hover:bg-white/80">
+              <img 
+                src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_92x30dp.png" 
+                alt="Google" 
+                className="h-5 object-contain drop-shadow-sm" 
+              />
+              <span
+                className="select-none text-lg font-bold tracking-[0.2em] uppercase"
+                style={{
+                  color: "#1F2937",
+                  fontFamily: "'Outfit', sans-serif",
+                }}
               >
-                <div className="hit-area-hover group relative items-center rounded-md px-2 py-2 text-muted-foreground">
-                  <span className={getNotificationBadge()} />
-                  <ForwardedIconComponent
-                    name="Bell"
-                    className={`side-bar-button-size h-4 w-4 ${
-                      activeState === "notifications"
-                        ? "text-primary"
-                        : "text-muted-foreground group-hover:text-primary"
-                    }`}
-                    strokeWidth={2}
-                  />
-                  <span className="hidden whitespace-nowrap">
-                    {t("header.notificationsLabel")}
-                  </span>
-                </div>
-              </Button>
-            </AlertDropdown>
-          </ShadTooltip>
-        </AlertDropdown>
-        <Separator
-          orientation="vertical"
-          className="my-auto h-7 dark:border-border"
-        />
+                Twin
+              </span>
+            </div>
+          </Button>
+          <CustomOrgSelector />
+          
+        </div>
 
-        <div className="flex">
-          <CustomAccountMenu />
+        {/* Middle — Flow name menu */}
+        <div className="absolute left-1/2 -translate-x-1/2">
+          <FlowMenu />
+        </div>
+
+        {/* Right — actions */}
+        <div className="relative left-3 z-30 flex shrink-0 items-center gap-3" data-testid="header_right_section_wrapper">
+          {false && <ModelProviderCount />}
+          <div className="hidden pr-2 whitespace-nowrap lg:inline-flex lg:items-center">
+            <CustomLangflowCounts />
+          </div>
+          <AlertDropdown
+            notificationRef={notificationContentRef}
+            onClose={() => setActiveState(null)}
+          >
+            <ShadTooltip content={t("header.notifications")} side="bottom" styleClasses="z-10">
+              <AlertDropdown onClose={() => setActiveState(null)}>
+                <Button
+                  ref={notificationRef}
+                  unstyled
+                  onClick={() =>
+                    setActiveState((prev) =>
+                      prev === "notifications" ? null : "notifications",
+                    )
+                  }
+                  data-testid="notification_button"
+                >
+                  <div className="hit-area-hover group relative items-center rounded-md px-2 py-2">
+                    <span
+                      className={getNotificationBadge()}
+                      style={{ backgroundColor: "#0084FF" }}
+                    />
+                    <ForwardedIconComponent
+                      name="Bell"
+                      className={`side-bar-button-size h-4 w-4 transition-colors ${
+                        activeState === "notifications"
+                          ? "text-[#0084FF]"
+                          : "text-muted-foreground group-hover:text-[#0084FF]"
+                      }`}
+                      strokeWidth={2}
+                    />
+                    <span className="hidden whitespace-nowrap">
+                      {t("header.notificationsLabel")}
+                    </span>
+                  </div>
+                </Button>
+              </AlertDropdown>
+            </ShadTooltip>
+          </AlertDropdown>
+          <Separator
+            orientation="vertical"
+            className="my-auto h-5"
+            style={{ background: "rgba(0, 0, 0, 0.08)" }}
+          />
+          <div className="flex">
+            <CustomAccountMenu />
+          </div>
         </div>
       </div>
     </div>

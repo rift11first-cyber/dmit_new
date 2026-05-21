@@ -52,102 +52,94 @@ async function sendAndWaitForResponse(playgroundPage: any, message: string) {
   await stopButton.waitFor({ state: "hidden", timeout: 120000 });
 }
 
-test(
-  "shareable playground: auto-login user can send message and get response",
-  { tag: ["@release", "@workspace", "@api"] },
-  async ({ page, context }) => {
-    test.skip(
-      !process?.env?.OPENAI_API_KEY,
-      "OPENAI_API_KEY required to run this test",
-    );
+test("shareable playground: auto-login user can send message and get response", {
+  tag: ["@release", "@workspace", "@api"],
+}, async ({ page, context }) => {
+  test.skip(
+    !process?.env?.OPENAI_API_KEY,
+    "OPENAI_API_KEY required to run this test",
+  );
 
-    if (!process.env.CI) {
-      dotenv.config({ path: path.resolve(__dirname, "../../.env") });
-    }
+  if (!process.env.CI) {
+    dotenv.config({ path: path.resolve(__dirname, "../../.env") });
+  }
 
-    const playgroundPage = await setupShareablePlayground(page, context);
+  const playgroundPage = await setupShareablePlayground(page, context);
 
-    await sendAndWaitForResponse(playgroundPage, "Say hello");
+  await sendAndWaitForResponse(playgroundPage, "Say hello");
 
-    // After build complete, at least one chat message should be visible
-    await expect(
-      playgroundPage.locator('[data-testid="div-chat-message"]').first(),
-    ).toBeVisible({ timeout: 10000 });
+  // After build complete, at least one chat message should be visible
+  await expect(
+    playgroundPage.locator('[data-testid="div-chat-message"]').first(),
+  ).toBeVisible({ timeout: 10000 });
 
-    await playgroundPage.close();
-  },
-);
+  await playgroundPage.close();
+});
 
-test(
-  "shareable playground: streaming works",
-  { tag: ["@release", "@workspace", "@api"] },
-  async ({ page, context }) => {
-    test.skip(
-      !process?.env?.OPENAI_API_KEY,
-      "OPENAI_API_KEY required to run this test",
-    );
+test("shareable playground: streaming works", {
+  tag: ["@release", "@workspace", "@api"],
+}, async ({ page, context }) => {
+  test.skip(
+    !process?.env?.OPENAI_API_KEY,
+    "OPENAI_API_KEY required to run this test",
+  );
 
-    if (!process.env.CI) {
-      dotenv.config({ path: path.resolve(__dirname, "../../.env") });
-    }
+  if (!process.env.CI) {
+    dotenv.config({ path: path.resolve(__dirname, "../../.env") });
+  }
 
-    const playgroundPage = await setupShareablePlayground(page, context);
+  const playgroundPage = await setupShareablePlayground(page, context);
 
-    await playgroundPage
-      .getByPlaceholder("Send a message...")
-      .fill("Tell me a short joke");
-    await playgroundPage.getByTestId("button-send").last().click();
+  await playgroundPage
+    .getByPlaceholder("Send a message...")
+    .fill("Tell me a short joke");
+  await playgroundPage.getByTestId("button-send").last().click();
 
-    // Stop button should appear during build (streaming active)
-    await playgroundPage.waitForSelector('[data-testid="button-stop"]', {
-      timeout: 30000,
-    });
+  // Stop button should appear during build (streaming active)
+  await playgroundPage.waitForSelector('[data-testid="button-stop"]', {
+    timeout: 30000,
+  });
 
-    // Wait for stop button to disappear (streaming finished)
-    await playgroundPage.waitForSelector('[data-testid="button-stop"]', {
-      state: "detached",
-      timeout: 120000,
-    });
+  // Wait for stop button to disappear (streaming finished)
+  await playgroundPage.waitForSelector('[data-testid="button-stop"]', {
+    state: "detached",
+    timeout: 120000,
+  });
 
-    // Send button should be back
-    await expect(
-      playgroundPage.getByTestId("button-send").last(),
-    ).toBeVisible();
+  // Send button should be back
+  await expect(playgroundPage.getByTestId("button-send").last()).toBeVisible();
 
-    await playgroundPage.close();
-  },
-);
+  await playgroundPage.close();
+});
 
-test(
-  "shareable playground: session management works",
-  { tag: ["@release", "@workspace", "@api"] },
-  async ({ page, context }) => {
-    test.skip(
-      !process?.env?.OPENAI_API_KEY,
-      "OPENAI_API_KEY required to run this test",
-    );
+test("shareable playground: session management works", {
+  tag: ["@release", "@workspace", "@api"],
+}, async ({ page, context }) => {
+  test.skip(
+    !process?.env?.OPENAI_API_KEY,
+    "OPENAI_API_KEY required to run this test",
+  );
 
-    if (!process.env.CI) {
-      dotenv.config({ path: path.resolve(__dirname, "../../.env") });
-    }
+  if (!process.env.CI) {
+    dotenv.config({ path: path.resolve(__dirname, "../../.env") });
+  }
 
-    const playgroundPage = await setupShareablePlayground(page, context);
+  const playgroundPage = await setupShareablePlayground(page, context);
 
-    await sendAndWaitForResponse(playgroundPage, "Session test");
+  await sendAndWaitForResponse(playgroundPage, "Session test");
 
-    // Create new session
-    await playgroundPage.getByTestId("new-chat").click();
-    await playgroundPage.waitForTimeout(2000);
+  // Create new session
+  await playgroundPage.getByTestId("new-chat").click();
+  await playgroundPage.waitForTimeout(2000);
 
-    // New session should be created — at least "Default Session" + new one
-    // Check that the new-chat button is still clickable (UI didn't crash)
-    await expect(playgroundPage.getByTestId("new-chat")).toBeVisible();
+  // New session should be created — at least "Default Session" + new one
+  // Check that the new-chat button is still clickable (UI didn't crash)
+  await expect(playgroundPage.getByTestId("new-chat")).toBeVisible();
 
-    // Verify at least one session-selector exists
-    await expect(
-      playgroundPage.getByTestId("session-selector").first(),
-    ).toBeVisible({ timeout: 5000 });
+  // Verify at least one session-selector exists
+  await expect(
+    playgroundPage.getByTestId("session-selector").first(),
+  ).toBeVisible({ timeout: 5000 });
 
-    await playgroundPage.close();
-  },
-);
+  await playgroundPage.close();
+});

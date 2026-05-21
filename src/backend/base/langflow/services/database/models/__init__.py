@@ -13,9 +13,19 @@ from .traces.model import SpanTable, TraceTable
 from .transactions import TransactionTable
 from .user import User
 from .variable import Variable
+from .digital_mind import (
+    CognitiveProfile,
+    Contradiction,
+    LifeEvent,
+    MemoryEntry,
+    PersonalitySnapshot,
+    Reflection,
+)
 
 __all__ = [
     "ApiKey",
+    "CognitiveProfile",
+    "Contradiction",
     "Deployment",
     "DeploymentProviderAccount",
     "File",
@@ -24,7 +34,11 @@ __all__ = [
     "FlowVersionDeploymentAttachment",
     "Folder",
     "Job",
+    "LifeEvent",
+    "MemoryEntry",
     "MessageTable",
+    "PersonalitySnapshot",
+    "Reflection",
     "SSOConfig",
     "SSOUserProfile",
     "SpanTable",

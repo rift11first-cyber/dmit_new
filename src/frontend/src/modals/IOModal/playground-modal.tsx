@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useShallow } from "zustand/react/shallow";
-import ThemeButtons from "@/components/core/appHeaderComponent/components/ThemeButtons";
 import { useGetMessagesQuery } from "@/controllers/API/queries/messages";
 import { useDeleteSession } from "@/controllers/API/queries/messages/use-delete-sessions";
 import { useGetSessionsFromFlowQuery } from "@/controllers/API/queries/messages/use-get-sessions-from-flow";
@@ -14,7 +13,6 @@ import { LangflowButtonRedirectTarget } from "@/customization/utils/urls";
 import { isAuthenticatedPlayground } from "@/modals/IOModal/helpers/playground-auth";
 import { useUtilityStore } from "@/stores/utilityStore";
 import { swatchColors } from "@/utils/styleUtils";
-import LangflowLogoColor from "../../assets/LangflowLogoColor.svg?react";
 import IconComponent from "../../components/common/genericIconComponent";
 import ShadTooltip from "../../components/common/shadTooltipComponent";
 import { Button } from "../../components/ui/button";
@@ -423,18 +421,14 @@ export default function IOModal({
                 )}
                 {sidebarOpen && showPublishOptions && (
                   <div className="absolute bottom-2 left-0 flex w-full flex-col gap-8 border-t border-border px-2 py-4 transition-all">
-                    <div className="flex items-center justify-between px-2">
-                      <div className="text-sm">{t("modal.io.theme")}</div>
-                      <ThemeButtons />
-                    </div>
                     <Button
                       onClick={LangflowButtonClick}
-                      variant="primary"
-                      className="w-full !rounded-xl shadow-lg"
+                      variant="outline"
+                      className="w-full !rounded-2xl border-border/50 bg-white/40 shadow-[0_4px_24px_rgba(0,0,0,0.04)] backdrop-blur-md transition-all hover:bg-white/80 hover:shadow-[0_8px_32px_rgba(0,0,0,0.08)] py-6 flex flex-col gap-2 items-center justify-center"
                     >
-                      <LangflowLogoColor />
-                      <div className="text-sm">
-                        {t("modal.io.builtWithLangflow")}
+                      <img src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_92x30dp.png" alt="Google Logo" className="h-5 object-contain opacity-90 transition-opacity hover:opacity-100" />
+                      <div className="text-xs font-medium tracking-widest text-muted-foreground uppercase mt-1">
+                        AI Twin Engine
                       </div>
                     </Button>
                   </div>
@@ -449,11 +443,11 @@ export default function IOModal({
                   content={t("modal.io.builtWithLangflowTooltip")}
                 >
                   <Button
-                    variant="primary"
-                    className="h-12 w-12 !rounded-xl !p-4 shadow-lg"
+                    variant="outline"
+                    className="h-14 w-14 !rounded-full border-border/50 bg-white/80 shadow-[0_8px_32px_rgba(0,0,0,0.08)] backdrop-blur-md transition-all hover:scale-105 hover:bg-white hover:shadow-[0_8px_40px_rgba(0,0,0,0.12)] p-0 flex items-center justify-center"
                     onClick={LangflowButtonClick}
                   >
-                    <LangflowLogoColor className="h-[18px] w-[18px] scale-150" />
+                    <img src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_92x30dp.png" alt="Google Logo" className="h-[22px] w-[22px] object-contain" />
                   </Button>
                 </ShadTooltip>
               </div>

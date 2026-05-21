@@ -1,23 +1,9 @@
-import { ExternalLink } from "lucide-react";
-import { FaDiscord, FaGithub } from "react-icons/fa";
 import { useTranslation } from "react-i18next";
-import { useShallow } from "zustand/react/shallow";
-import logoDarkPng from "@/assets/logo_dark.png";
-import logoLightPng from "@/assets/logo_light.png";
 import { ForwardedIconComponent } from "@/components/common/genericIconComponent";
 import CardsWrapComponent from "@/components/core/cardsWrapComponent";
 import { Button } from "@/components/ui/button";
-import { DotBackgroundDemo } from "@/components/ui/dot-background";
-import { DISCORD_URL, GITHUB_URL } from "@/constants/constants";
-import { useGetUserData, useUpdateUser } from "@/controllers/API/queries/auth";
-import useAuthStore from "@/stores/authStore";
-import { useDarkStore } from "@/stores/darkStore";
 import { useFolderStore } from "@/stores/foldersStore";
-import { formatNumber } from "@/utils/utils";
 import useFileDrop from "../hooks/use-on-file-drop";
-
-const EXTERNAL_LINK_ICON_CLASS =
-  "absolute right-6 top-[35px] h-4 w-4 shrink-0 translate-x-0 opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100";
 
 export const EmptyPageCommunity = ({
   setOpenModal,
@@ -27,156 +13,122 @@ export const EmptyPageCommunity = ({
   const { t } = useTranslation();
   const handleFileDrop = useFileDrop(undefined);
   const folders = useFolderStore((state) => state.folders);
-  const userData = useAuthStore(useShallow((state) => state.userData));
-  const stars: number | undefined = useDarkStore((state) => state.stars);
-  const discordCount: number = useDarkStore((state) => state.discordCount);
-  const { mutate: updateUser } = useUpdateUser();
-  const { mutate: mutateLoggedUser } = useGetUserData();
-
-  const handleUserTrack = (key: string) => () => {
-    const optins = userData?.optins ?? {};
-    optins[key] = true;
-    updateUser(
-      {
-        user_id: userData?.id!,
-        user: { optins },
-      },
-      {
-        onSuccess: () => {
-          mutateLoggedUser({});
-        },
-      },
-    );
-  };
 
   return (
-    <DotBackgroundDemo>
-      <CardsWrapComponent
-        dragMessage={t("home.dragFlowsOrComponents")}
-        onFileDrop={handleFileDrop}
+    <CardsWrapComponent
+      dragMessage={t("home.dragFlowsOrComponents")}
+      onFileDrop={handleFileDrop}
+    >
+      {/* Full dark gradient background — no dot grid, no card containers */}
+      <div
+        className="relative h-full w-full overflow-hidden"
+        style={{
+          background:
+            "linear-gradient(160deg, #040b17 0%, #061428 55%, #070d1a 100%)",
+        }}
       >
-        <div className="m-0 h-full w-full bg-background p-0">
-          <div className="z-50 flex h-full w-full flex-col items-center justify-center gap-5">
-            <div className="z-50 flex flex-col items-center gap-2">
-              <div className="z-50 dark:hidden">
-                <img
-                  src={logoLightPng}
-                  alt="Langflow Logo Light"
-                  data-testid="empty_page_logo_light"
-                  className="relative top-8 h-40 pointer-events-none select-none"
-                />
-              </div>
-              <div className="z-50 hidden dark:block">
-                <img
-                  src={logoDarkPng}
-                  alt="Langflow Logo Dark"
-                  data-testid="empty_page_logo_dark"
-                  className="relative top-8 h-40 pointer-events-none select-none"
-                />
-              </div>
-              <span
-                data-testid="mainpage_title"
-                className="z-50 text-center font-chivo text-2xl font-medium text-foreground"
-              >
-                {t("page.welcomeTitle")}
-              </span>
+        {/* Ambient glow — top left cyan */}
+        <div
+          className="pointer-events-none absolute"
+          style={{
+            top: "-20%",
+            left: "-10%",
+            width: "60%",
+            height: "70%",
+            background:
+              "radial-gradient(ellipse at center, rgba(0,200,212,0.08) 0%, transparent 68%)",
+          }}
+        />
+        {/* Ambient glow — bottom right violet */}
+        <div
+          className="pointer-events-none absolute"
+          style={{
+            bottom: "-20%",
+            right: "-10%",
+            width: "55%",
+            height: "65%",
+            background:
+              "radial-gradient(ellipse at center, rgba(124,58,237,0.09) 0%, transparent 68%)",
+          }}
+        />
 
-              <span
-                data-testid="empty_page_description"
-                className="z-50 text-center text-base text-secondary-foreground"
-              >
-                {folders?.length > 1
-                  ? t("page.emptyFolder")
-                  : t("page.welcomeDescription")}
-              </span>
-            </div>
+        {/* Center content — floats directly on the gradient */}
+        <div className="relative z-10 flex h-full w-full flex-col items-center justify-center">
 
-            <div className="flex w-full max-w-[510px] flex-col gap-7 sm:gap-[29px]">
-              <Button
-                unstyled
-                className="group mx-3 h-[84px] sm:mx-0"
-                onClick={() => {
-                  handleUserTrack("github_starred")();
-                  window.open(GITHUB_URL, "_blank", "noopener,noreferrer");
-                }}
-                data-testid="empty_page_github_button"
-              >
-                <div className="relative flex flex-col rounded-lg border-[1px] bg-background p-4 transition-all duration-300 hover:border-accent-pink-foreground">
-                  <div className="grid w-full items-center justify-between gap-2">
-                    <div className="flex gap-3">
-                      <FaGithub className="h-6 w-6" />
-                      <div>
-                        <span className="font-semibold">GitHub</span>
-                        <span className="ml-2 font-mono text-muted-foreground">
-                          {formatNumber(stars)}
-                        </span>
-                      </div>
-                    </div>
-                    <div>
-                      <span className="text-base text-secondary-foreground">
-                        {t("page.githubDescription")}
-                      </span>
-                    </div>
-                  </div>
-                  <ExternalLink className={EXTERNAL_LINK_ICON_CLASS} />
-                </div>
-              </Button>
-
-              <Button
-                unstyled
-                className="group mx-3 h-[84px] sm:mx-0"
-                onClick={() => {
-                  handleUserTrack("discord_clicked")();
-                  window.open(DISCORD_URL, "_blank", "noopener,noreferrer");
-                }}
-                data-testid="empty_page_discord_button"
-              >
-                <div className="relative flex flex-col rounded-lg border-[1px] bg-background p-4 transition-all duration-300 hover:border-discord-color">
-                  <div className="grid w-full items-center justify-between gap-2">
-                    <div className="flex gap-3">
-                      <FaDiscord className="h-6 w-6 text-discord-color" />
-                      <div>
-                        <span className="font-semibold">Discord</span>
-                        <span className="ml-2 font-mono text-muted-foreground">
-                          {formatNumber(discordCount)}
-                        </span>
-                      </div>
-                    </div>
-                    <div>
-                      <span className="text-base text-secondary-foreground">
-                        {t("page.discordDescription")}
-                      </span>
-                    </div>
-                  </div>
-                  <ExternalLink className={EXTERNAL_LINK_ICON_CLASS} />
-                </div>
-              </Button>
-
-              <Button
-                variant="default"
-                className="z-10 m-auto mt-3 h-10 w-full max-w-[10rem] rounded-lg font-bold transition-all duration-300"
-                onClick={() => setOpenModal(true)}
-                id="new-project-btn"
-                data-testid="new_project_btn_empty_page"
-              >
-                <ForwardedIconComponent
-                  name="Plus"
-                  aria-hidden="true"
-                  className="h-4 w-4"
-                />
-                <span>{t("page.createFirstFlow")}</span>
-              </Button>
-            </div>
+          {/* DMIT wordmark */}
+          <div className="mb-3">
+            <span
+              className="text-5xl font-black tracking-widest select-none"
+              style={{
+                background: "linear-gradient(90deg, #00e5f5 0%, #7c3aed 100%)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+                letterSpacing: "0.28em",
+              }}
+            >
+              DMIT
+            </span>
           </div>
+
+          {/* Welcome line */}
+          <h1
+            data-testid="mainpage_title"
+            className="mb-2 text-center text-2xl font-semibold"
+            style={{ color: "#e8f4ff" }}
+          >
+            {folders?.length > 1
+              ? t("page.emptyFolder")
+              : t("page.welcomeTitle")}
+          </h1>
+
+          {/* Subtitle */}
+          <p
+            data-testid="empty_page_description"
+            className="mb-12 text-center text-sm"
+            style={{ color: "rgba(180,220,240,0.5)", maxWidth: "380px" }}
+          >
+            {folders?.length > 1
+              ? t("page.emptyFolder")
+              : t("page.welcomeDescription")}
+          </p>
+
+          {/* Create flow CTA — glowing, no card box */}
+          <Button
+            variant="default"
+            className="mb-14 flex items-center gap-2 font-semibold"
+            onClick={() => setOpenModal(true)}
+            id="new-project-btn"
+            data-testid="new_project_btn_empty_page"
+            style={{
+              background: "linear-gradient(90deg, #00c8d4, #0097a7)",
+              color: "#040b17",
+              borderRadius: "999px",
+              padding: "0.7rem 2rem",
+              border: "none",
+              fontSize: "0.95rem",
+              boxShadow: "0 0 32px rgba(0,200,212,0.28)",
+            }}
+          >
+            <ForwardedIconComponent
+              name="Plus"
+              aria-hidden="true"
+              className="h-4 w-4"
+            />
+            <span>{t("page.createFirstFlow")}</span>
+          </Button>
+
+
+          {/* Drag drop hint */}
+          <p
+            data-testid="empty_page_drag_and_drop_text"
+            className="absolute bottom-5 left-0 right-0 text-center text-xs"
+            style={{ color: "rgba(180,220,240,0.3)" }}
+          >
+            {t("page.dragAndDropText")}
+          </p>
         </div>
-        <p
-          data-testid="empty_page_drag_and_drop_text"
-          className="absolute bottom-5 left-0 right-0 mt-4 cursor-default text-center text-xxs text-muted-foreground"
-        >
-          {t("page.dragAndDropText")}
-        </p>
-      </CardsWrapComponent>
-    </DotBackgroundDemo>
+      </div>
+    </CardsWrapComponent>
   );
 };
 

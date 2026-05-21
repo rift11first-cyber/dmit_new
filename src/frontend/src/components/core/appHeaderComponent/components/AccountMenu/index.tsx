@@ -1,11 +1,9 @@
-import { FaDiscord, FaGithub } from "react-icons/fa";
+
 import { useTranslation } from "react-i18next";
 import { ForwardedIconComponent } from "@/components/common/genericIconComponent";
 import {
   DATASTAX_DOCS_URL,
-  DISCORD_URL,
   DOCS_URL,
-  GITHUB_URL,
   TWITTER_URL,
 } from "@/constants/constants";
 import { useLogout } from "@/controllers/API/queries/auth";
@@ -22,7 +20,6 @@ import {
   HeaderMenuItems,
   HeaderMenuToggle,
 } from "../HeaderMenu";
-import ThemeButtons from "../ThemeButtons";
 
 export const AccountMenu = () => {
   const { t } = useTranslation();
@@ -60,7 +57,7 @@ export const AccountMenu = () => {
         </div>
       </HeaderMenuToggle>
       <HeaderMenuItems position="right" classNameSize="w-[272px]">
-        <div className="divide-y divide-foreground/10">
+          <div className="divide-y divide-foreground/10">
           <div>
             <div className="h-[44px] items-center px-4 pt-3">
               <div className="flex items-center justify-between">
@@ -128,26 +125,6 @@ export const AccountMenu = () => {
           </div>
 
           <div>
-            <HeaderMenuItemLink newPage href={GITHUB_URL}>
-              <span
-                data-testid="menu_github_button"
-                id="menu_github_button"
-                className="flex items-center gap-2"
-              >
-                <FaGithub className="h-4 w-4" />
-                {t("account.github")}
-              </span>
-            </HeaderMenuItemLink>
-            <HeaderMenuItemLink newPage href={DISCORD_URL}>
-              <span
-                data-testid="menu_discord_button"
-                id="menu_discord_button"
-                className="flex items-center gap-2"
-              >
-                <FaDiscord className="h-4 w-4 text-[#5865F2]" />
-                {t("account.discord")}
-              </span>
-            </HeaderMenuItemLink>
             <HeaderMenuItemLink newPage href={TWITTER_URL}>
               <span
                 data-testid="menu_twitter_button"
@@ -162,13 +139,6 @@ export const AccountMenu = () => {
                 {t("account.twitter")}
               </span>
             </HeaderMenuItemLink>
-          </div>
-
-          <div className="flex items-center justify-between px-4 py-[6.5px] text-sm">
-            <span className="">{t("account.theme")}</span>
-            <div className="relative top-[1px] float-right">
-              <ThemeButtons />
-            </div>
           </div>
 
           {!autoLogin && (

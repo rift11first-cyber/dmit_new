@@ -6,9 +6,14 @@ export function DashboardWrapperPage() {
   useTheme();
 
   return (
-    <div className="flex h-screen w-full flex-col overflow-hidden">
+    <div
+      className="relative flex h-screen w-full flex-col overflow-hidden"
+      style={{ background: "#ffffff" }}
+    >
+      {/* Ambient blue glow — global light */}
+      <div className="liquid-glass-glow glow-breathe" />
       <AppHeader />
-      <div className="flex w-full flex-1 flex-row overflow-hidden">
+      <div className="relative z-[1] flex w-full flex-1 flex-row overflow-hidden">
         <Outlet />
       </div>
     </div>

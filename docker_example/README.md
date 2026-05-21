@@ -1,6 +1,6 @@
-# Running LangFlow with Docker
+# Running DMIT with Docker
 
-This guide will help you get LangFlow up and running using Docker and Docker Compose.
+This guide will help you get DMIT up and running using Docker and Docker Compose.
 
 ## Prerequisites
 
@@ -9,7 +9,7 @@ This guide will help you get LangFlow up and running using Docker and Docker Com
 
 ## Steps
 
-1. Clone the LangFlow repository:
+1. Clone the DMIT repository:
 
    ```sh
    git clone https://github.com/langflow-ai/langflow.git
@@ -27,20 +27,20 @@ This guide will help you get LangFlow up and running using Docker and Docker Com
    docker compose up
    ```
 
-LangFlow will now be accessible at [http://localhost:7860/](http://localhost:7860/).
+DMIT will now be accessible at [http://localhost:7860/](http://localhost:7860/).
 
 ## Docker Compose Configuration
 
 The Docker Compose configuration spins up two services: `langflow` and `postgres`.
 
-### LangFlow Service
+### DMIT Service
 
 The `langflow` service uses the `langflowai/langflow:latest` Docker image and exposes port 7860. It depends on the `postgres` service.
 
 Environment variables:
 
 - `LANGFLOW_DATABASE_URL`: The connection string for the PostgreSQL database.
-- `LANGFLOW_CONFIG_DIR`: The directory where LangFlow stores logs, file storage, monitor data, and secret keys.
+- `LANGFLOW_CONFIG_DIR`: The directory where DMIT stores logs, file storage, monitor data, and secret keys.
 
 Volumes:
 
@@ -69,7 +69,7 @@ WARNING: database "langflow" has a collation version mismatch
 DETAIL: The database was created using collation version 2.36, but the operating system provides version 2.41.
 ```
 
-To clear it, refresh the collation version against the running database (one-off, takes seconds on a typical Langflow database):
+To clear it, refresh the collation version against the running database (one-off, takes seconds on a typical DMIT database):
 
 ```sh
 docker compose exec postgres \
@@ -80,6 +80,6 @@ docker compose exec postgres \
 
 Fresh installs are unaffected.
 
-## Switching to a Specific LangFlow Version
+## Switching to a Specific DMIT Version
 
-If you want to use a specific version of LangFlow, you can modify the `image` field under the `langflow` service in the Docker Compose file. For example, to use version 1.0-alpha, change `langflowai/langflow:latest` to `langflowai/langflow:1.0-alpha`.
+If you want to use a specific version of DMIT, you can modify the `image` field under the `langflow` service in the Docker Compose file. For example, to use version 1.0-alpha, change `langflowai/langflow:latest` to `langflowai/langflow:1.0-alpha`.

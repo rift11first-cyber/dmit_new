@@ -8,10 +8,12 @@ import { useDarkStore } from "./stores/darkStore";
 export default function App() {
   const dark = useDarkStore((state) => state.dark);
   useEffect(() => {
-    if (!dark) {
-      document.getElementById("body")!.classList.remove("dark");
+    // Liquid Glass UI defaults to light mode
+    const body = document.getElementById("body")!;
+    if (dark) {
+      body.classList.add("dark");
     } else {
-      document.getElementById("body")!.classList.add("dark");
+      body.classList.remove("dark");
     }
   }, [dark]);
   return (

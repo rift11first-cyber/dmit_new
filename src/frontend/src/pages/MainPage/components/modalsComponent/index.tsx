@@ -1,5 +1,5 @@
 // Modals.tsx
-import TemplatesModal from "@/modals/templatesModal";
+import TemplatesModal from "../../../../modals/templatesModal";
 import DeleteConfirmationModal from "../../../../modals/deleteConfirmationModal";
 
 interface ModalsProps {

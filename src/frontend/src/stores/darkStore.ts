@@ -8,7 +8,8 @@ export const useDarkStore = create<DarkStoreType>((set, get) => ({
   dark: (() => {
     const stored = window.localStorage.getItem("isDark");
     if (stored !== null) return JSON.parse(stored);
-    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+    // Liquid Glass UI defaults to light mode
+    return false;
   })(),
   stars: startedStars,
   version: "",

@@ -31,6 +31,7 @@ import {
   FlowSidebarComponent,
 } from "./components/flowSidebarComponent";
 import Page from "./components/PageComponent";
+
 import { FlowInsightsContent } from "./components/TraceComponent/FlowInsightsContent";
 
 function FlowPageMainContent({
@@ -42,6 +43,8 @@ function FlowPageMainContent({
 }): JSX.Element {
   const { activeSection } = useSidebar();
   const showTraces = ENABLE_NEW_SIDEBAR && activeSection === "traces";
+
+
 
   if (showTraces) {
     return (
@@ -58,7 +61,11 @@ function FlowPageMainContent({
     );
   }
 
-  return <Page setIsLoading={setIsLoading} />;
+  return (
+    <div className="relative flex h-full w-full flex-col">
+      <Page setIsLoading={setIsLoading} />
+    </div>
+  );
 }
 
 export default function FlowPage({ view }: { view?: boolean }): JSX.Element {

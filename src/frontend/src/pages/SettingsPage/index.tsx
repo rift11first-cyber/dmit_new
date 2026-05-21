@@ -51,7 +51,7 @@ export default function SettingsPage(): JSX.Element {
       ),
     },
     {
-      title: "Langflow MCP Client",
+      title: "DMIT MCP Client",
       href: "/settings/mcp-client",
       icon: (
         <ForwardedIconComponent

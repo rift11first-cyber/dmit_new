@@ -3,71 +3,66 @@ import { expect, test } from "../../fixtures";
 import { awaitBootstrapTest } from "../../utils/await-bootstrap-test";
 import { renameFlow } from "../../utils/rename-flow";
 
-test(
-  "CRUD folders",
-  { tag: ["@release", "@api"] },
+test("CRUD folders", { tag: ["@release", "@api"] }, async ({ page }) => {
+  await awaitBootstrapTest(page);
 
-  async ({ page }) => {
-    await awaitBootstrapTest(page);
+  await page.getByTestId("side_nav_options_all-templates").click();
+  await page.getByRole("heading", { name: "Basic Prompting" }).click();
 
-    await page.getByTestId("side_nav_options_all-templates").click();
-    await page.getByRole("heading", { name: "Basic Prompting" }).click();
+  await page.waitForSelector('[data-testid="sidebar-search-input"]', {
+    timeout: 100000,
+  });
 
-    await page.waitForSelector('[data-testid="sidebar-search-input"]', {
-      timeout: 100000,
-    });
+  await page.getByTestId("icon-ChevronLeft").first().click();
+  await page.getByPlaceholder("Search flows").first().isVisible();
+  await page.getByText("Flows").first().isVisible();
+  if (await page.getByText("Components").first().isVisible()) {
+    await page.getByText("Components").first().isVisible();
+  } else {
+    await page.getByText("MCP Server").first().isVisible();
+  }
+  await page.getByText("All").first().isVisible();
+  await page.getByText("Select All").first().isVisible();
 
-    await page.getByTestId("icon-ChevronLeft").first().click();
-    await page.getByPlaceholder("Search flows").first().isVisible();
-    await page.getByText("Flows").first().isVisible();
-    if (await page.getByText("Components").first().isVisible()) {
-      await page.getByText("Components").first().isVisible();
-    } else {
-      await page.getByText("MCP Server").first().isVisible();
-    }
-    await page.getByText("All").first().isVisible();
-    await page.getByText("Select All").first().isVisible();
+  await page.getByTestId("add-project-button").click();
+  await page
+    .locator("[data-testid='project-sidebar']")
+    .getByText("New Project")
+    .last()
+    .isVisible();
 
-    await page.getByTestId("add-project-button").click();
-    await page
-      .locator("[data-testid='project-sidebar']")
-      .getByText("New Project")
-      .last()
-      .isVisible();
+  await page
+    .locator("[data-testid='project-sidebar']")
+    .getByText("New Project")
+    .last()
+    .dblclick();
 
-    await page
-      .locator("[data-testid='project-sidebar']")
-      .getByText("New Project")
-      .last()
-      .dblclick();
+  const element = await page.getByTestId("input-project");
+  await element.fill("new project test name");
 
-    const element = await page.getByTestId("input-project");
-    await element.fill("new project test name");
+  await page.getByText("Starter Project").last().click({
+    force: true,
+  });
 
-    await page.getByText("Starter Project").last().click({
-      force: true,
-    });
+  await page.getByText("new project test name").last().waitFor({
+    state: "visible",
+    timeout: 30000,
+  });
 
-    await page.getByText("new project test name").last().waitFor({
-      state: "visible",
-      timeout: 30000,
-    });
+  await page.getByTestId("sidebar-nav-new project test name").last().hover();
 
-    await page.getByTestId("sidebar-nav-new project test name").last().hover();
+  await page
+    .getByTestId("more-options-button_new-project-test-name")
+    .waitFor({ state: "visible", timeout: 5000 });
 
-    await page
-      .getByTestId("more-options-button_new-project-test-name")
-      .waitFor({ state: "visible", timeout: 5000 });
+  await page.getByTestId("more-options-button_new-project-test-name").click();
 
-    await page.getByTestId("more-options-button_new-project-test-name").click();
-
-    await page.getByTestId("btn-delete-project").click();
-    await page.getByText("Delete").last().click();
-    await expect(page.getByText("Project deleted successfully")).toBeVisible({
-      timeout: 3000,
-    });
-  },
-);
+  await page.getByTestId("btn-delete-project").click();
+  await page.getByText("Delete").last().click();
+  await expect(page.getByText("Project deleted successfully")).toBeVisible({
+    timeout: 3000,
+  });
+});
 
 test("add a flow into a folder by drag and drop", async ({ page }) => {
   await page.goto("/");

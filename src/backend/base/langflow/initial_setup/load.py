@@ -1,21 +1,11 @@
-from .starter_projects import (
-    basic_prompting_graph,
-    blog_writer_graph,
-    document_qa_graph,
-    memory_chatbot_graph,
-    vector_store_rag_graph,
-)
-
-
-def get_starter_projects_graphs():
-    return [
-        basic_prompting_graph(),
-        blog_writer_graph(),
-        document_qa_graph(),
-        memory_chatbot_graph(),
-        vector_store_rag_graph(),
-    ]
-
+import json
+from pathlib import Path
 
 def get_starter_projects_dump():
-    return [g.dump() for g in get_starter_projects_graphs()]
+    starter_projects = []
+    folder = Path(__file__).parent / "starter_projects"
+    for file in folder.glob("*.json"):
+        with open(file, "r", encoding="utf-8") as f:
+            project = json.load(f)
+            starter_projects.append(project)
+    return starter_projects

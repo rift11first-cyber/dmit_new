@@ -110,214 +110,206 @@ async function sendMessageAndWait(page: any, message: string) {
   await page.waitForTimeout(2000);
 }
 
-test(
-  "shareable playground: logged-in user messages persist after page refresh",
-  { tag: ["@release", "@api", "@database"] },
-  async ({ page, context }) => {
-    test.skip(
-      !process?.env?.OPENAI_API_KEY,
-      "OPENAI_API_KEY required to run this test",
-    );
+test("shareable playground: logged-in user messages persist after page refresh", {
+  tag: ["@release", "@api", "@database"],
+}, async ({ page, context }) => {
+  test.skip(
+    !process?.env?.OPENAI_API_KEY,
+    "OPENAI_API_KEY required to run this test",
+  );
 
-    test.skip(
-      process?.env?.LANGFLOW_AUTO_LOGIN !== "false",
-      "Server must run with AUTO_LOGIN=FALSE for persistence tests",
-    );
+  test.skip(
+    process?.env?.LANGFLOW_AUTO_LOGIN !== "false",
+    "Server must run with AUTO_LOGIN=FALSE for persistence tests",
+  );
 
-    if (!process.env.CI) {
-      dotenv.config({ path: path.resolve(__dirname, "../../.env") });
-    }
+  if (!process.env.CI) {
+    dotenv.config({ path: path.resolve(__dirname, "../../.env") });
+  }
 
-    await setupAutoLoginOff(page);
-    const playgroundUrl = await createPublishAndGetUrl(page, context);
+  await setupAutoLoginOff(page);
+  const playgroundUrl = await createPublishAndGetUrl(page, context);
 
-    // Navigate to shareable playground
-    await page.goto(playgroundUrl);
-    await page.waitForSelector('[data-testid="button-send"]', {
-      timeout: 30000,
-    });
+  // Navigate to shareable playground
+  await page.goto(playgroundUrl);
+  await page.waitForSelector('[data-testid="button-send"]', {
+    timeout: 30000,
+  });
 
-    // Send message
-    await sendMessageAndWait(page, "persist test");
+  // Send message
+  await sendMessageAndWait(page, "persist test");
 
-    // Should have messages
-    const messagesBefore = await page
-      .locator('[data-testid="div-chat-message"]')
-      .count();
-    expect(messagesBefore).toBeGreaterThanOrEqual(2);
+  // Should have messages
+  const messagesBefore = await page
+    .locator('[data-testid="div-chat-message"]')
+    .count();
+  expect(messagesBefore).toBeGreaterThanOrEqual(2);
 
-    // Refresh
-    await page.reload();
-    await page.waitForSelector('[data-testid="button-send"]', {
-      timeout: 30000,
-    });
-    await page.waitForTimeout(3000);
+  // Refresh
+  await page.reload();
+  await page.waitForSelector('[data-testid="button-send"]', {
+    timeout: 30000,
+  });
+  await page.waitForTimeout(3000);
 
-    // Messages should still be visible
-    const messagesAfter = await page
-      .locator('[data-testid="div-chat-message"]')
-      .count();
-    expect(messagesAfter).toBeGreaterThanOrEqual(2);
-  },
-);
+  // Messages should still be visible
+  const messagesAfter = await page
+    .locator('[data-testid="div-chat-message"]')
+    .count();
+  expect(messagesAfter).toBeGreaterThanOrEqual(2);
+});
 
-test(
-  "shareable playground: default session appears first",
-  { tag: ["@release", "@api", "@database"] },
-  async ({ page, context }) => {
-    test.skip(
-      !process?.env?.OPENAI_API_KEY,
-      "OPENAI_API_KEY required to run this test",
-    );
+test("shareable playground: default session appears first", {
+  tag: ["@release", "@api", "@database"],
+}, async ({ page, context }) => {
+  test.skip(
+    !process?.env?.OPENAI_API_KEY,
+    "OPENAI_API_KEY required to run this test",
+  );
 
-    test.skip(
-      process?.env?.LANGFLOW_AUTO_LOGIN !== "false",
-      "Server must run with AUTO_LOGIN=FALSE for persistence tests",
-    );
+  test.skip(
+    process?.env?.LANGFLOW_AUTO_LOGIN !== "false",
+    "Server must run with AUTO_LOGIN=FALSE for persistence tests",
+  );
 
-    if (!process.env.CI) {
-      dotenv.config({ path: path.resolve(__dirname, "../../.env") });
-    }
+  if (!process.env.CI) {
+    dotenv.config({ path: path.resolve(__dirname, "../../.env") });
+  }
 
-    await setupAutoLoginOff(page);
-    const playgroundUrl = await createPublishAndGetUrl(page, context);
+  await setupAutoLoginOff(page);
+  const playgroundUrl = await createPublishAndGetUrl(page, context);
 
-    await page.goto(playgroundUrl);
-    await page.waitForSelector('[data-testid="button-send"]', {
-      timeout: 30000,
-    });
+  await page.goto(playgroundUrl);
+  await page.waitForSelector('[data-testid="button-send"]', {
+    timeout: 30000,
+  });
 
-    // Send message in default session
-    await sendMessageAndWait(page, "default session msg");
+  // Send message in default session
+  await sendMessageAndWait(page, "default session msg");
 
-    // Create new session
-    await page.getByTestId("new-chat").click();
-    await page.waitForTimeout(1000);
+  // Create new session
+  await page.getByTestId("new-chat").click();
+  await page.waitForTimeout(1000);
 
-    // First session should be Default Session
-    const firstSession = page.getByTestId("session-selector").first();
-    await expect(firstSession).toContainText("Default Session");
-  },
-);
+  // First session should be Default Session
+  const firstSession = page.getByTestId("session-selector").first();
+  await expect(firstSession).toContainText("Default Session");
+});
 
-test(
-  "shareable playground: delete session persists after refresh",
-  { tag: ["@release", "@api", "@database"] },
-  async ({ page, context }) => {
-    test.skip(
-      !process?.env?.OPENAI_API_KEY,
-      "OPENAI_API_KEY required to run this test",
-    );
+test("shareable playground: delete session persists after refresh", {
+  tag: ["@release", "@api", "@database"],
+}, async ({ page, context }) => {
+  test.skip(
+    !process?.env?.OPENAI_API_KEY,
+    "OPENAI_API_KEY required to run this test",
+  );
 
-    test.skip(
-      process?.env?.LANGFLOW_AUTO_LOGIN !== "false",
-      "Server must run with AUTO_LOGIN=FALSE for persistence tests",
-    );
+  test.skip(
+    process?.env?.LANGFLOW_AUTO_LOGIN !== "false",
+    "Server must run with AUTO_LOGIN=FALSE for persistence tests",
+  );
 
-    if (!process.env.CI) {
-      dotenv.config({ path: path.resolve(__dirname, "../../.env") });
-    }
+  if (!process.env.CI) {
+    dotenv.config({ path: path.resolve(__dirname, "../../.env") });
+  }
 
-    await setupAutoLoginOff(page);
-    const playgroundUrl = await createPublishAndGetUrl(page, context);
+  await setupAutoLoginOff(page);
+  const playgroundUrl = await createPublishAndGetUrl(page, context);
 
-    await page.goto(playgroundUrl);
-    await page.waitForSelector('[data-testid="button-send"]', {
-      timeout: 30000,
-    });
+  await page.goto(playgroundUrl);
+  await page.waitForSelector('[data-testid="button-send"]', {
+    timeout: 30000,
+  });
 
-    // Send message
-    await sendMessageAndWait(page, "keep this");
+  // Send message
+  await sendMessageAndWait(page, "keep this");
 
-    // Create new session and send message
-    await page.getByTestId("new-chat").click();
-    await page.waitForTimeout(1000);
-    await sendMessageAndWait(page, "delete this");
+  // Create new session and send message
+  await page.getByTestId("new-chat").click();
+  await page.waitForTimeout(1000);
+  await sendMessageAndWait(page, "delete this");
 
-    const sessionsBefore = await page.getByTestId("session-selector").count();
+  const sessionsBefore = await page.getByTestId("session-selector").count();
 
-    // Delete last session
-    await page
-      .locator('[data-testid^="session-"][data-testid$="-more-menu"]')
-      .last()
-      .click();
-    await page.getByTestId("delete-session-option").click();
-    await page.waitForTimeout(2000);
+  // Delete last session
+  await page
+    .locator('[data-testid^="session-"][data-testid$="-more-menu"]')
+    .last()
+    .click();
+  await page.getByTestId("delete-session-option").click();
+  await page.waitForTimeout(2000);
 
-    const sessionsAfterDelete = await page
-      .getByTestId("session-selector")
-      .count();
-    expect(sessionsAfterDelete).toBeLessThan(sessionsBefore);
+  const sessionsAfterDelete = await page
+    .getByTestId("session-selector")
+    .count();
+  expect(sessionsAfterDelete).toBeLessThan(sessionsBefore);
 
-    // Refresh
-    await page.reload();
-    await page.waitForSelector('[data-testid="button-send"]', {
-      timeout: 30000,
-    });
-    await page.waitForTimeout(3000);
+  // Refresh
+  await page.reload();
+  await page.waitForSelector('[data-testid="button-send"]', {
+    timeout: 30000,
+  });
+  await page.waitForTimeout(3000);
 
-    const sessionsAfterRefresh = await page
-      .getByTestId("session-selector")
-      .count();
-    expect(sessionsAfterRefresh).toBeLessThanOrEqual(sessionsAfterDelete);
-  },
-);
+  const sessionsAfterRefresh = await page
+    .getByTestId("session-selector")
+    .count();
+  expect(sessionsAfterRefresh).toBeLessThanOrEqual(sessionsAfterDelete);
+});
 
-test(
-  "shareable playground: rename session persists after refresh",
-  { tag: ["@release", "@api", "@database"] },
-  async ({ page, context }) => {
-    test.skip(
-      !process?.env?.OPENAI_API_KEY,
-      "OPENAI_API_KEY required to run this test",
-    );
+test("shareable playground: rename session persists after refresh", {
+  tag: ["@release", "@api", "@database"],
+}, async ({ page, context }) => {
+  test.skip(
+    !process?.env?.OPENAI_API_KEY,
+    "OPENAI_API_KEY required to run this test",
+  );
 
-    test.skip(
-      process?.env?.LANGFLOW_AUTO_LOGIN !== "false",
-      "Server must run with AUTO_LOGIN=FALSE for persistence tests",
-    );
+  test.skip(
+    process?.env?.LANGFLOW_AUTO_LOGIN !== "false",
+    "Server must run with AUTO_LOGIN=FALSE for persistence tests",
+  );
 
-    if (!process.env.CI) {
-      dotenv.config({ path: path.resolve(__dirname, "../../.env") });
-    }
+  if (!process.env.CI) {
+    dotenv.config({ path: path.resolve(__dirname, "../../.env") });
+  }
 
-    await setupAutoLoginOff(page);
-    const playgroundUrl = await createPublishAndGetUrl(page, context);
+  await setupAutoLoginOff(page);
+  const playgroundUrl = await createPublishAndGetUrl(page, context);
 
-    await page.goto(playgroundUrl);
-    await page.waitForSelector('[data-testid="button-send"]', {
-      timeout: 30000,
-    });
+  await page.goto(playgroundUrl);
+  await page.waitForSelector('[data-testid="button-send"]', {
+    timeout: 30000,
+  });
 
-    // Create new session and send message
-    await page.getByTestId("new-chat").click();
-    await page.waitForTimeout(1000);
-    await sendMessageAndWait(page, "rename test");
+  // Create new session and send message
+  await page.getByTestId("new-chat").click();
+  await page.waitForTimeout(1000);
+  await sendMessageAndWait(page, "rename test");
 
-    // Rename session
-    await page
-      .locator('[data-testid^="session-"][data-testid$="-more-menu"]')
-      .last()
-      .click();
-    await page.getByTestId("rename-session-option").click();
-    await page.getByTestId("session-rename-input").fill("Custom Name");
-    await page.keyboard.press("Enter");
-    await page.waitForTimeout(1000);
+  // Rename session
+  await page
+    .locator('[data-testid^="session-"][data-testid$="-more-menu"]')
+    .last()
+    .click();
+  await page.getByTestId("rename-session-option").click();
+  await page.getByTestId("session-rename-input").fill("Custom Name");
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(1000);
 
-    await expect(
-      page.getByTestId("session-selector").getByText("Custom Name"),
-    ).toBeVisible({ timeout: 5000 });
+  await expect(
+    page.getByTestId("session-selector").getByText("Custom Name"),
+  ).toBeVisible({ timeout: 5000 });
 
-    // Refresh
-    await page.reload();
-    await page.waitForSelector('[data-testid="button-send"]', {
-      timeout: 30000,
-    });
-    await page.waitForTimeout(3000);
+  // Refresh
+  await page.reload();
+  await page.waitForSelector('[data-testid="button-send"]', {
+    timeout: 30000,
+  });
+  await page.waitForTimeout(3000);
 
-    // Renamed session should persist
-    await expect(
-      page.getByTestId("session-selector").getByText("Custom Name"),
-    ).toBeVisible({ timeout: 10000 });
-  },
-);
+  // Renamed session should persist
+  await expect(
+    page.getByTestId("session-selector").getByText("Custom Name"),
+  ).toBeVisible({ timeout: 10000 });
+});

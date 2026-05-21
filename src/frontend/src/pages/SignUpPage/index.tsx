@@ -1,7 +1,6 @@
 import * as Form from "@radix-ui/react-form";
 import { type FormEvent, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import LangflowLogo from "@/assets/LangflowLogo.svg?react";
 import InputComponent from "@/components/core/parameterRenderComponent/components/inputComponent";
 import { useAddUser } from "@/controllers/API/queries/auth";
 import { CustomLink } from "@/customization/components/custom-link";
@@ -86,18 +85,57 @@ export default function SignUp(): JSX.Element {
       }}
       className="h-screen w-full"
     >
-      <div className="flex h-full w-full flex-col items-center justify-center bg-muted">
-        <div className="flex w-72 flex-col items-center justify-center gap-2">
-          <LangflowLogo
-            title="Langflow logo"
-            className="mb-4 h-10 w-10 scale-[1.5]"
-          />
-          <span className="mb-6 text-2xl font-semibold text-primary">
+      {/* Pure white background with ambient glow */}
+      <div
+        className="relative flex h-full w-full flex-col items-center justify-center"
+        style={{ background: "#ffffff" }}
+      >
+        {/* Ambient glow orb */}
+        <div
+          className="pointer-events-none absolute glow-breathe"
+          style={{
+            top: "-15%",
+            left: "-10%",
+            width: "55%",
+            height: "65%",
+            background:
+              "radial-gradient(ellipse at center, rgba(96,177,255,0.16) 0%, rgba(49,154,255,0.06) 40%, transparent 70%)",
+            filter: "blur(50px)",
+          }}
+        />
+
+        {/* Glass form panel */}
+        <div
+          className="glass-panel relative z-10 flex w-80 flex-col items-center justify-center gap-2"
+          style={{ padding: "2.5rem 2rem", borderRadius: "24px" }}
+        >
+          {/* DMIT wordmark */}
+          <span
+            className="mb-4 text-2xl font-black tracking-widest"
+            style={{
+              background: "linear-gradient(90deg, #60B1FF, #319AFF)",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              letterSpacing: "0.25em",
+              fontFamily: "'Fustat', sans-serif",
+            }}
+          >
+            DMIT
+          </span>
+
+          <span
+            className="display-heading mb-6 text-2xl"
+            style={{ letterSpacing: "-0.5px" }}
+          >
             {t("auth.signupTitle")}
           </span>
+
           <div className="mb-3 w-full">
             <Form.Field name="username">
-              <Form.Label className="data-[invalid]:label-invalid">
+              <Form.Label
+                className="data-[invalid]:label-invalid mb-1 block text-sm font-medium"
+                style={{ color: "hsl(215, 16%, 45%)" }}
+              >
                 {t("auth.usernameLabel")}{" "}
                 <span className="font-medium text-destructive">*</span>
               </Form.Label>
@@ -112,6 +150,13 @@ export default function SignUp(): JSX.Element {
                   className="w-full"
                   required
                   placeholder={t("auth.usernamePlaceholder")}
+                  style={{
+                    background: "rgba(255,255,255,0.60)",
+                    border: "1px solid rgba(0,0,0,0.08)",
+                    borderRadius: "12px",
+                    padding: "0.7rem 1rem",
+                    backdropFilter: "blur(8px)",
+                  }}
                 />
               </Form.Control>
 
@@ -120,9 +165,13 @@ export default function SignUp(): JSX.Element {
               </Form.Message>
             </Form.Field>
           </div>
+
           <div className="mb-3 w-full">
             <Form.Field name="password" serverInvalid={password != cnfPassword}>
-              <Form.Label className="data-[invalid]:label-invalid">
+              <Form.Label
+                className="data-[invalid]:label-invalid mb-1 block text-sm font-medium"
+                style={{ color: "hsl(215, 16%, 45%)" }}
+              >
                 {t("auth.passwordLabel")}{" "}
                 <span className="font-medium text-destructive">*</span>
               </Form.Label>
@@ -149,12 +198,16 @@ export default function SignUp(): JSX.Element {
               )}
             </Form.Field>
           </div>
+
           <div className="w-full">
             <Form.Field
               name="confirmpassword"
               serverInvalid={password != cnfPassword}
             >
-              <Form.Label className="data-[invalid]:label-invalid">
+              <Form.Label
+                className="data-[invalid]:label-invalid mb-1 block text-sm font-medium"
+                style={{ color: "hsl(215, 16%, 45%)" }}
+              >
                 {t("auth.confirmPasswordLabel")}{" "}
                 <span className="font-medium text-destructive">*</span>
               </Form.Label>
@@ -176,14 +229,19 @@ export default function SignUp(): JSX.Element {
               </Form.Message>
             </Form.Field>
           </div>
+
           <div className="w-full">
             <Form.Submit asChild>
               <Button
                 disabled={isDisabled}
                 type="submit"
-                className="mr-3 mt-6 w-full"
+                className="glass-button mr-3 mt-6 w-full font-semibold"
                 onClick={() => {
                   handleSignup();
+                }}
+                style={{
+                  padding: "0.75rem",
+                  fontFamily: "'Fustat', sans-serif",
                 }}
               >
                 {t("auth.signupButton")}
@@ -192,7 +250,14 @@ export default function SignUp(): JSX.Element {
           </div>
           <div className="w-full">
             <CustomLink to="/login">
-              <Button className="w-full" variant="outline">
+              <Button
+                className="w-full hover-lift"
+                variant="outline"
+                style={{
+                  borderRadius: "16px",
+                  border: "1px solid rgba(0,0,0,0.08)",
+                }}
+              >
                 {t("auth.haveAccount")}&nbsp;<b>{t("auth.signInLink")}</b>
               </Button>
             </CustomLink>

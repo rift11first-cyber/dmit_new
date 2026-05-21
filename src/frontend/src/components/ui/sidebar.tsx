@@ -293,9 +293,15 @@ const Sidebar = React.forwardRef<
           <div
             data-sidebar="sidebar"
             className={cn(
-              "group flex h-full w-[--sidebar-width] flex-col bg-background text-foreground group-data-[side=left]:border-r group-data-[side=right]:border-l",
+              "group flex h-full w-[--sidebar-width] flex-col text-foreground group-data-[side=left]:border-r group-data-[side=right]:border-l",
               className,
             )}
+            style={{
+              background: "rgba(255,255,255,0.50)",
+              backdropFilter: "blur(30px)",
+              WebkitBackdropFilter: "blur(30px)",
+              borderColor: "rgba(0,0,0,0.06)",
+            }}
           >
             {children}
           </div>
@@ -349,11 +355,17 @@ const Sidebar = React.forwardRef<
           <div
             data-sidebar="sidebar"
             className={cn(
-              "flex h-full w-full flex-col bg-background",
+              "flex h-full w-full flex-col",
               "group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:border group-data-[variant=floating]:border-border group-data-[variant=floating]:shadow",
               // Add shadow on mobile
               "max-sm:shadow-lg",
             )}
+            style={{
+              background: "rgba(255,255,255,0.50)",
+              backdropFilter: "blur(30px)",
+              WebkitBackdropFilter: "blur(30px)",
+              borderRight: "1px solid rgba(0,0,0,0.06)",
+            }}
           >
             {children}
           </div>

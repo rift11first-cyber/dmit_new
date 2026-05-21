@@ -95,7 +95,7 @@ curl.exe --request POST \`
 ${getApiSampleHeaders("curl")}
      --header "Content-Type: application/json" \`${
        authHeader ? "\n" + authHeader : ""
-     }
+}
      --data $jsonData`;
     } else {
       const payloadWithSession = {
@@ -116,7 +116,7 @@ ${getApiSampleHeaders("curl")}
      --url '${apiUrl}?stream=false' \\
      --header 'Content-Type: application/json' \\${
        authHeader ? "\n" + authHeader : ""
-     }
+}
      --data '${unixFormattedPayload}'`;
     }
   }

@@ -348,15 +348,21 @@ const config = {
       fontFamily: {
         sans: ["var(--font-sans)", ...fontFamily.sans],
         mono: ["var(--font-mono)", ...fontFamily.mono],
-        chivo: ["var(--font-chivo)", ...fontFamily.sans],
+        display: ["var(--font-display)", ...fontFamily.sans],
       },
       boxShadow: {
         "frozen-ring": "0 0 10px 2px rgba(128, 190, 230, 0.5)",
         node: "0 0px 15px -3px rgb(0 0 0 / 0.1), 0 0px 6px -4px rgb(0 0 0 / 0.1);",
         "frosted-ring": "0 0 10px 2px rgba(128, 190, 230, 0.7)",
+        "glass": "0px 8px 32px rgba(0, 0, 0, 0.06), inset 0px 4px 4px rgba(255, 255, 255, 0.30)",
+        "glass-hover": "0px 12px 40px rgba(0, 0, 0, 0.08), inset 0px 4px 4px rgba(255, 255, 255, 0.30)",
+        "glass-glow": "0 0 32px rgba(0, 132, 255, 0.15)",
+        "glass-button": "0px 4px 16px rgba(0, 132, 255, 0.25), inset 0px 2px 4px rgba(255, 255, 255, 0.20)",
       },
       backdropBlur: {
         xs: "2px",
+        glass: "40px",
+        "glass-dense": "50px",
       },
       zIndex: {
         60: "60",

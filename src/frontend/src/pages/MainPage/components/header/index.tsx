@@ -11,6 +11,8 @@ import { useDeleteDeleteFlows } from "@/controllers/API/queries/flows/use-delete
 import { useGetDownloadFlows } from "@/controllers/API/queries/flows/use-get-download-flows";
 import { ENABLE_MCP } from "@/customization/feature-flags";
 import DeleteConfirmationModal from "@/modals/deleteConfirmationModal";
+import DigitalMindCreatorModal from "@/modals/digitalMindCreatorModal";
+import { useCustomNavigate } from "@/customization/hooks/use-custom-navigate";
 import useAlertStore from "@/stores/alertStore";
 import useFlowsManagerStore from "@/stores/flowsManagerStore";
 import { useUtilityStore } from "@/stores/utilityStore";
@@ -42,7 +44,9 @@ const HeaderComponent = ({
   selectedFlows,
 }: HeaderComponentProps) => {
   const { t } = useTranslation();
+  const navigate = useCustomNavigate();
   const [debouncedSearch, setDebouncedSearch] = useState("");
+  const [openMindModal, setOpenMindModal] = useState(false);
   const isMCPEnabled = ENABLE_MCP;
   const setSuccessData = useAlertStore((state) => state.setSuccessData);
   // Debounce the setSearch function from the parent
@@ -261,25 +265,31 @@ const HeaderComponent = ({
                     </Button>
                   </DeleteConfirmationModal>
                 </div>
-                <ShadTooltip content={t("mainPage.newFlow")} side="bottom">
+                <ShadTooltip content="Create Digital Mind Twin" side="bottom">
                   <Button
                     variant="default"
                     size="iconMd"
                     className="z-50 px-2.5 !text-mmd"
-                    onClick={() => setNewProjectModal(true)}
-                    id="new-project-btn"
-                    data-testid="new-project-btn"
+                    onClick={() => setOpenMindModal(true)}
+                    id="create-digital-mind-btn"
+                    data-testid="create-digital-mind-btn"
                   >
                     <ForwardedIconComponent
-                      name="Plus"
+                      name="BrainCircuit"
                       aria-hidden="true"
-                      className="h-4 w-4"
+                      className="h-4 w-4 mr-2"
                     />
                     <span className="hidden whitespace-nowrap font-semibold md:inline">
-                      {t("mainPage.newFlow")}
+                      Create Digital Mind Twin
                     </span>
                   </Button>
                 </ShadTooltip>
+                {openMindModal && (
+                  <DigitalMindCreatorModal
+                    open={openMindModal}
+                    setOpen={setOpenMindModal}
+                  />
+                )}
               </div>
             </div>
           )}

@@ -68,12 +68,8 @@ export default function AppHeader(): JSX.Element {
             className="mr-2 flex items-center"
             data-testid="icon-ChevronLeft"
           >
-            <div className="flex items-center gap-3 rounded-2xl bg-white/50 px-4 py-2 shadow-sm backdrop-blur-md border border-white/20 transition-all hover:bg-white/80">
-              <img 
-                src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_92x30dp.png" 
-                alt="Google" 
-                className="h-5 object-contain drop-shadow-sm" 
-              />
+            <div className="flex items-center gap-3 rounded-2xl bg-white/50 px-4 py-2 shadow-sm backdrop-blur-md border border-white/20 transition-all hover:bg-white/80 text-accent-blue">
+              <ForwardedIconComponent name="BrainCircuit" className="h-6 w-6" />
               <span
                 className="select-none text-lg font-bold tracking-[0.2em] uppercase"
                 style={{
@@ -81,7 +77,7 @@ export default function AppHeader(): JSX.Element {
                   fontFamily: "'Outfit', sans-serif",
                 }}
               >
-                Twin
+                DMIT
               </span>
             </div>
           </Button>

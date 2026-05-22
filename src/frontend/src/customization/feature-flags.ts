@@ -1,4 +1,4 @@
-export const ENABLE_DARK_MODE = true;
+export const ENABLE_DARK_MODE = false;
 export const ENABLE_API = true;
 export const ENABLE_LANGFLOW_STORE = false;
 export const ENABLE_PROFILE_ICONS = true;

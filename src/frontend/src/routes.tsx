@@ -52,6 +52,7 @@ const SignUp = lazy(() => import("./pages/SignUpPage"));
 
 
 
+
 const router = createBrowserRouter(
   createRoutesFromElements([
     <Route path="/playground/:id/">
@@ -186,6 +187,8 @@ const router = createBrowserRouter(
                   }
                 />
               </Route>
+
+
 
               <Route path="flow/:id/">
                 <Route path="" element={<CustomDashboardWrapperPage />}>

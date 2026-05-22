@@ -5,12 +5,7 @@ import type { DarkStoreType } from "../types/zustand/dark";
 const startedStars = Number(window.localStorage.getItem("githubStars")) ?? 0;
 
 export const useDarkStore = create<DarkStoreType>((set, get) => ({
-  dark: (() => {
-    const stored = window.localStorage.getItem("isDark");
-    if (stored !== null) return JSON.parse(stored);
-    // Liquid Glass UI defaults to light mode
-    return false;
-  })(),
+  dark: false,
   stars: startedStars,
   version: "",
   latestVersion: "",

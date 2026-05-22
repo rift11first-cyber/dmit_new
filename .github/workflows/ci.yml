@@ -431,7 +431,7 @@ jobs:
             --report-dir coverage/final
 
       - name: Upload Merged Frontend Coverage to Codecov
-        uses: codecov/codecov-action@v5
+        uses: codecov/codecov-action@v6
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: coverage/combined/total-frontend-coverage.json
